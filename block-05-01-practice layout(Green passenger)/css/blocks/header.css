@@ -3,12 +3,6 @@
   border-top: 15px solid #52a345;
 }
 
-.header__wrapper {
-  width: 1280px;
-  margin: 0 auto;
-  padding: 0 30px;
-}
-
 .header__top {
   display: grid;
   grid-template-columns: 1fr 386px 1fr;
@@ -56,7 +50,7 @@
   display: flex;
   align-items: center;
   gap: 25px;
-  justify-self: flex-end;
+  justify-content: flex-end;
 }
 
 .header__user-list {
