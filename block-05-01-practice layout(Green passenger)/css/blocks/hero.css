@@ -4,6 +4,7 @@
   min-height: calc(100vh - 187px);
   display: flex;
   align-items: center;
+  margin-bottom: 60px;
 }
 
 .hero__wrapper {

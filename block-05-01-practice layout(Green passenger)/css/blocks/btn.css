@@ -1,13 +1,22 @@
+.btn {
+  display: block;
+  border: 2px solid #502198;
+  border-radius: 30px;
+  padding: 16px 36px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #502198;
+  text-align: center;
+  width: 280px;
+}
+
 .btn--size-xl {
   display: block;
   width: 420px;
-  font-weight: 700;
   font-size: 24px;
   line-height: 1;
-  text-transform: uppercase;
   color: #ffffff;
   background: #502198;
-  border-radius: 30px;
   padding: 30px 30px;
-  text-align: center;
 }
