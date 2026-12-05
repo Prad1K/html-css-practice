@@ -11,6 +11,7 @@
   display: grid;
   grid-template-columns: 1fr 640px;
   gap: 55px;
+  align-items: center;
 }
 
 .hero__text {
