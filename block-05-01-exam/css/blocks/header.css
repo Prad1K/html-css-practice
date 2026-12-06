@@ -1,5 +1,6 @@
 .header {
   border-bottom: 1px solid #053947;
+  margin-bottom: 40px;
 }
 
 .header__wrapper {
@@ -11,8 +12,5 @@
 
 .header__burger {
   display: flex;
-  padding: 0;
-  border: none;
   background-color: transparent;
-  cursor: pointer;
 }

@@ -1,0 +1,120 @@
+.construction__wrapper {
+  display: grid;
+  grid-template-columns: 760px 1fr;
+  gap: 140px;
+}
+
+.construction__gallery-list {
+  display: grid;
+  grid-template-columns: 160px 190px repeat(2, 160px);
+  gap: 30px;
+}
+
+.construction__gallery-item--wide {
+  grid-column: span 2;
+}
+
+.construction__gallery-item--tall {
+  grid-row: span 2;
+}
+
+.construction__panel {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.construction__panel::before {
+  content: "";
+  position: absolute;
+  left: -100px;
+  top: -40px;
+  bottom: -40px;
+  width: 1px;
+  background-color: #053947;
+}
+
+.construction__panel-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.construction__panel-text {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.14;
+  color: #ffffff;
+}
+
+.construction__panel-title {
+  font-family: "Fira Sans Extra Condensed";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.construction__panel-list {
+  display: grid;
+  gap: 16px;
+  list-style-type: disc;
+  padding-left: 10px;
+}
+
+.construction__panel-item {
+  font-family: "Raleway";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.43;
+  color: #ffffff;
+}
+
+.construction__months {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.construction__months-text {
+  font-family: "Raleway";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.14;
+  color: #b68e6c;
+  width: 90px;
+}
+
+.construction__months-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #b68e6c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.construction__months-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.construction__months-text--left {
+  text-align: right;
+}
+
+.construction__months-text--right {
+  text-align: left;
+}
