@@ -1,0 +1,104 @@
+.retail__wrapper {
+  display: grid;
+  grid-template-columns: 1fr 640px;
+  gap: 0px;
+}
+
+.retail__left {
+  padding: 120px 0 0 60px;
+}
+
+.retail__heading {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 60px;
+  line-height: 1.17;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+
+.retail__offer {
+  display: grid;
+  grid-template-columns: 110px auto;
+  gap: 56px;
+  margin-bottom: 60px;
+}
+
+.retail__plaque {
+  display: grid;
+  gap: 4px;
+  width: 110px;
+  height: 110px;
+  color: #3c52e6;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 16px 15px 14px;
+}
+
+.retail__plaque-value {
+  display: flex;
+  align-items: flex-end;
+}
+
+.retail__plaque-note {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.retail__plaque-number {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 40px;
+}
+
+.retail__plaque-percent {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.retail__plaque-text {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.retail__list {
+  display: grid;
+  align-items: start;
+  gap: 4px;
+  list-style-type: decimal;
+  color: #ffffff;
+}
+
+.retail__item {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.retail__button {
+  width: 219px;
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #ffffff;
+  background: #23252e;
+  padding: 14px 0;
+  text-align: center;
+}
