@@ -55,6 +55,7 @@
   font-weight: 400;
   font-size: 44px;
   line-height: 40px;
+  letter-spacing: -1px;
 }
 
 .retail__plaque-percent {
@@ -88,6 +89,7 @@
   font-weight: 400;
   font-size: 16px;
   line-height: 18px;
+  margin-top: -2px;
 }
 
 .retail__button {
