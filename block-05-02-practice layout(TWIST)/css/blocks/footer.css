@@ -1,0 +1,123 @@
+.footer {
+  background-color: #23252e;
+  padding-top: 40px;
+  padding-bottom: 28px;
+}
+
+.footer__wrapper-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.footer__address {
+  width: 280px;
+  display: grid;
+  gap: 12px;
+}
+
+.footer__address-heading {
+  font-family: "Foros";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 16px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.footer__address-text {
+  font-family: "Foros";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #ffffff;
+}
+
+.footer__address-link {
+  font-family: "Foros";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 16px;
+  text-decoration-line: underline;
+  color: #ffffff;
+  transform: translateY(2px);
+}
+
+.footer__logo-link {
+  transform: translateY(-12px);
+}
+
+.footer__contacts {
+  justify-self: end;
+}
+
+.footer__phone {
+  font-family: "Foros";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 24px;
+  color: #ffffff;
+}
+
+.footer__mail {
+  font-family: "Foros";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 16px;
+  text-decoration-line: underline;
+  color: #ffffff;
+}
+
+.footer__contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 56px;
+}
+
+.footer__social {
+  display: flex;
+  justify-content: center;
+  gap: 72px;
+  margin-bottom: 46px;
+}
+
+.footer__nav {
+  margin-bottom: 48px;
+}
+
+.footer__nav-list {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer__nav-link {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #ffffff;
+}
+
+.footer__legal {
+  width: 800px;
+  margin: 0 auto 28px;
+  font-family: "Foros";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 12px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.footer__link-sminex {
+  display: flex;
+  justify-content: center;
+}
