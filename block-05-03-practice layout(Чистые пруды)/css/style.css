@@ -7,6 +7,7 @@
 
 /* Blocks */
 /* ------------------------------------ */
+@import "blocks/header.css";
 @import "blocks/hero.css";
 @import "blocks/apartments.css";
 @import "blocks/benefit.css";
