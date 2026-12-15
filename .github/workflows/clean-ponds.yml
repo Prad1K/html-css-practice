@@ -1,0 +1,100 @@
+name: Чистые пруды • Chrome 1440
+"on":
+  push:
+    paths:
+      - 'block-05-03-practice layout*/*'
+      - 'block-05-03-practice layout*/**'
+      - '.github/workflows/clean-ponds.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clean-ponds-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Подготовка Chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/visual"
+          source "$RUNNER_TEMP/visual/bin/activate"
+          pip install --quiet playwright==1.56.0
+          google-chrome --version || playwright install chrome
+      - name: Снимок и сверка с Figma
+        run: |
+          source "$RUNNER_TEMP/visual/bin/activate"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+
+          root = Path('block-05-03-practice layout(Чистые пруды)').resolve()
+          out = Path(os.environ['RUNNER_TEMP']) / 'shots'
+          out.mkdir(exist_ok=True)
+          # Figma 11:179, frame width 1440. Each tuple is x, y, width, height.
+          targets = {
+              'header': (0, 0, 1440, 120),
+              '.header__logo svg': (618, 16, 204, 88),
+              '.header__project span': (220, 48, 208, 24),
+              '.header__btn': (1043, 40, 165, 40),
+              '.header__phone': (1248, 48, 142, 24),
+              '.hero__heading': (222, 168, 997, 70),
+              '.hero__image': (0, 286, 1440, 760),
+              '.apartments__wrapper': (220, 1126, 1000, 480),
+              '.apartments__description': (220, 1178, 420, 120),
+              '.benefit--apartment': (860, 1126, 360, 480),
+              'footer': (0, 4136, 1440, 483),
+          }
+          report = ['## Чистые пруды · 1440 px · DPR 1',
+                    'Сверка границ блоков с Figma. Допуск 10 px. Пока секции не готовы, подвал будет выше.',
+                    '', '| Элемент | Chrome (x, y, ширина, высота) | Δ от Figma, px | Результат |',
+                    '|---|---|---|---|']
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(channel='chrome')
+              page = browser.new_page(viewport={'width': 1440, 'height': 1000}, device_scale_factor=1)
+              page.set_default_timeout(20000)
+              page.goto((root / 'index.html').as_uri())
+              page.evaluate("""async () => {
+                await Promise.all([...document.images].map(img => {
+                  img.loading = 'eager';
+                  return img.decode().catch(() => null);
+                }));
+                await document.fonts.ready;
+              }""")
+              page.screenshot(path=out / 'page.png', full_page=True, animations='disabled')
+              page.screenshot(path=out / 'top.png', animations='disabled')
+              boxes = {}
+              for selector, expected in targets.items():
+                  item = page.locator(selector).first
+                  box = item.bounding_box() if item.count() else None
+                  if not box:
+                      report.append(f'| {selector} | — | — | Не найден |')
+                      continue
+                  actual = [round(box[k], 2) for k in ('x', 'y', 'width', 'height')]
+                  delta = [round(a-b, 2) for a,b in zip(actual, expected)]
+                  status = 'В допуске' if max(map(abs, delta)) <= 10 else 'Проверить'
+                  boxes[selector] = dict(actual=actual, figma=expected, delta=delta)
+                  report.append(f'| {selector} | {actual} | {delta} | {status} |')
+              width = page.evaluate('document.documentElement.scrollWidth')
+              report.extend(['', f'Chrome {browser.version} · Ширина документа {width} px'])
+              browser.close()
+          (out / 'measurements.json').write_text(json.dumps(boxes, indent=2))
+          summary = '\n'.join(report) + '\n'
+          print(summary)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write(summary)
+          PY
+      - uses: actions/upload-artifact@v6
+        with:
+          name: clean-ponds-1440
+          path: ${{ runner.temp }}/shots/
+          if-no-files-found: error
+          retention-days: 7
