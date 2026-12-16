@@ -24,7 +24,8 @@
 .header__home {
 }
 
-.header__logo {
+.header__logo svg {
+  display: block;
 }
 
 .header__right {
