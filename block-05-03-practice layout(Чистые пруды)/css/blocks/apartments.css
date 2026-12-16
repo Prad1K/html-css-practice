@@ -10,6 +10,14 @@
   column-gap: 220px;
 }
 
+.apartments--reverse .apartments__wrapper {
+  grid-template-columns: 360px 420px;
+}
+
+.apartments--reverse .benefit {
+  order: -1;
+}
+
 .apartments__icon {
   display: flex;
 }

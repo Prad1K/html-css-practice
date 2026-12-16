@@ -4,13 +4,27 @@
   justify-content: center;
   align-items: center;
   min-height: 480px;
-  border-radius: 180px;
-  border: 2px solid #FFFFFF;
+  border: 2px solid #ffffff;
   padding: 20px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
 }
 
 .benefit--apartment {
   background-image: url("../../images/image-apartment.jpg");
+}
+
+.benefit--pond {
+  background-image: url("../../images/image-quiet-pond.png");
+}
+
+.benefit--round-all {
+  border-radius: 180px;
+}
+
+.benefit--round-top {
+  border-radius: 180px 180px 0 0;
 }
 
 .benefit__number {
