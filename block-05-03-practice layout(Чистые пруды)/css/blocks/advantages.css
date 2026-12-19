@@ -1,0 +1,44 @@
+.advantages {
+  padding: 80px 0 80px;
+}
+
+.advantages__heading {
+  display: grid;
+  gap: 16px;
+  font-family: "Ardeco";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 160px;
+  line-height: 140px;
+  letter-spacing: -0.02em;
+  color: #204186;
+  margin-bottom: 80px;
+}
+
+.advantages__heading-text {
+  font-size: 52px;
+  line-height: 50px;
+  text-transform: uppercase;
+}
+
+.advantages__wrapper {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  align-items: center;
+}
+
+.advantages__list {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.advantages__item-link {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
